@@ -196,17 +196,32 @@ table.hm td,table.hm th{min-width:34px}
 .cpr .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 table.hm td.pk{box-shadow:inset 0 0 0 2px #1C1C1E}
 @media(max-width:640px){.cpairs{grid-template-columns:1fr}}
-.hsc{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}.hsc table.tgt{width:100%;overflow:visible;border-collapse:separate;border-spacing:0}.hsc table.tgt th,.hsc table.tgt td{white-space:nowrap;padding-left:5px!important;padding-right:5px!important;font-size:12.5px}.hsc table.tgt th{font-size:11px!important}.hsc table.tgt td.chg .amt{font-size:11px;opacity:.85;margin-top:1px}.hsc table.tgt th:first-child,.hsc table.tgt td:first-child{position:sticky;left:0;z-index:2;padding-left:8px!important;box-shadow:2px 0 3px -2px rgba(31,42,68,.18)}.hsc table.tgt td:first-child{background:#fff}html,body,body *{font-family:'Roboto Serif',Georgia,serif!important}</style></head><body><div id="ptr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg></div><div class="wrap">
-<div id="mkt" class="mkt top"></div>
-<div class="titlebar"><h1>Enhanced Portfolio</h1></div>
-<div style="margin:8px 0 6px"><button id="hidebtn" class="chip" onclick="toggleHide()"></button></div>
-<div class="sub">Holdings load from your Google Sheet each time the app opens · Based on daily returns, Nov 2025 – Nov 6, 2026</div>
-<div class="rule"></div>
-<div class="live" id="live">
- <div class="lhead"><h2>My holdings</h2><span id="lstat">Not loaded</span><button id="refbtn" class="chip" onclick="refreshNow()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg><span>Refresh</span></button></div>
+.hsc{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}.hsc table.tgt{width:100%;overflow:visible;border-collapse:separate;border-spacing:0}.hsc table.tgt th,.hsc table.tgt td{white-space:nowrap;padding-left:5px!important;padding-right:5px!important;font-size:12.5px}.hsc table.tgt th{font-size:11px!important}.hsc table.tgt td.chg .amt{font-size:11px;opacity:.85;margin-top:1px}.hsc table.tgt th:first-child,.hsc table.tgt td:first-child{position:sticky;left:0;z-index:2;padding-left:8px!important;box-shadow:2px 0 3px -2px rgba(31,42,68,.18)}.hsc table.tgt td:first-child{background:#fff}html,body,body *{font-family:'Roboto Serif',Georgia,serif!important}
+/* v8.3 bottom tab bar (Holdings style) */
+body[data-tab="home"] [data-t]:not([data-t~="home"]){display:none!important}
+body[data-tab="bal"] [data-t]:not([data-t~="bal"]){display:none!important}
+body[data-tab="risk"] [data-t]:not([data-t~="risk"]){display:none!important}
+body[data-tab="market"] [data-t]:not([data-t~="market"]){display:none!important}
+body[data-tab="returns"] [data-t]:not([data-t~="returns"]){display:none!important}
+body[data-tab="market"] .sec>h3{display:none}
+.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+#balwrap{margin:0 -20px}#balf{display:block;width:100%;height:640px;border:0;background:transparent}
+body[data-tab="bal"] .wrap{padding-top:env(safe-area-inset-top)}
+nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(249,249,249,.94);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid rgba(60,60,67,.29);display:flex;padding:7px 0 calc(2px + env(safe-area-inset-bottom))}
+nav#tabs button{flex:1;background:none;border:none;color:#999;font-family:inherit;font-size:10px;font-weight:500;letter-spacing:.1px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 0 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+nav#tabs button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav#tabs button.on{color:#007AFF}nav#tabs button.on svg{stroke-width:2}
+</style></head><body><div id="ptr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg></div><div class="wrap">
+<div id="mkt" class="mkt top" data-t="home risk market returns"></div>
+<div class="titlebar" data-t="home risk market returns"><h1>Enhanced Portfolio</h1></div>
+<div style="margin:8px 0 6px" data-t="home risk market returns"><button id="hidebtn" class="chip" onclick="toggleHide()"></button></div>
+<div class="sub" data-t="home">Holdings load from your Google Sheet each time the app opens · Based on daily returns, Nov 2025 – Nov 6, 2026</div>
+<div class="rule" data-t="home risk market returns"></div>
+<div class="live" id="live" data-t="home risk market returns">
+ <div class="lhead"><h2 id="tabh">My holdings</h2><span id="lstat">Not loaded</span><button id="refbtn" class="chip" onclick="refreshNow()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg><span>Refresh</span></button></div>
  <div class="lerr" id="lerr"></div>
  <div id="lbody" style="display:none">
-<div class="cards" id="lcards">
+<div class="cards" id="lcards" data-t="home">
   <div class="card"><div class="k">Total value</div><div class="v" id="l_tot">–</div><div class="d n" id="l_totd"></div></div>
   <div class="card"><div class="k">Today</div><div class="v" id="l_day">–</div><div class="d" id="l_dayd"></div></div>
   <div class="card"><div class="k">Unrealized P/L</div><div class="v" id="l_pl">–</div><div class="d" id="l_pld"></div></div>
@@ -214,9 +229,9 @@ table.hm td.pk{box-shadow:inset 0 0 0 2px #1C1C1E}
   <div class="card"><div class="k">Canada weight</div><div class="v" id="ca">–</div><div class="d n">All 20 · target about 30%</div></div>
   <div class="card"><div class="k">Big 5</div><div class="v" id="big4">–</div><div class="d n">MSFT · GOOGL · NVDA<br>AMZN · LLY</div></div>
  </div>
- <div class="hsc"><table class="tgt"><thead><tr><th>Ticker</th><th class="r">Now</th><th class="r">Target</th><th class="r">Gap</th><th class="r">To target</th><th class="r">Shares</th></tr></thead><tbody id="lrows"></tbody></table></div>
- <div class="side" id="tnote" style="margin-top:6px"></div><div class="side" id="lside"></div>
-<div class="sec" id="rsec"><h3>Risk analysis</h3>
+ <div class="hsc" data-t="home"><table class="tgt"><thead><tr><th>Ticker</th><th class="r">Now</th><th class="r">Target</th><th class="r">Gap</th><th class="r">To target</th><th class="r">Shares</th></tr></thead><tbody id="lrows"></tbody></table></div>
+ <div class="side" id="tnote" style="margin-top:6px" data-t="home"></div><div class="side" id="lside" data-t="home"></div>
+<div class="sec" id="rsec" data-t="risk"><h3>Risk analysis</h3>
  <div class="cards" id="rcards">
   <div class="card"><div class="k">Volatility</div><div class="v" id="r_vol">–</div><div class="d n" id="r_vold"></div></div>
   <div class="card"><div class="k">Risk level</div><div class="v" id="r_lvl">–</div><div class="d n" id="r_lvld"></div></div>
@@ -236,56 +251,57 @@ table.hm td.pk{box-shadow:inset 0 0 0 2px #1C1C1E}
  </div>
  <div class="legend" style="margin-left:0" id="r_note"></div>
 </div>
-<div class="sec" id="msec"><h3>Crash resilience &amp; market check</h3>
+<div class="sec" id="msec" data-t="risk market"><h3>Crash resilience</h3>
  <div class="rgrid">
-  <div class="rpanel"><div class="rph">How much of the S&amp;P's moves you catch</div><div class="n rsub">5 years of weekly returns · all 20 holdings</div>
+  <div class="rpanel" data-t="risk"><div class="rph">How much of the S&amp;P's moves you catch</div><div class="n rsub">5 years of weekly returns · all 20 holdings</div>
    <div class="cap"><div><div class="ck">When the S&amp;P falls</div><div class="cv" id="c_dn">–</div><div class="n cd" id="c_dnd"></div></div>
    <div><div class="ck">When the S&amp;P rises</div><div class="cv" id="c_up">–</div><div class="n cd" id="c_upd"></div></div></div>
    <div class="ctake" id="c_take"></div></div>
-  <div class="rpanel"><div class="rph">Time to recover</div><div class="n rsub">Months to get back to the level before each drop</div>
+  <div class="rpanel" data-t="risk"><div class="rph">Time to recover</div><div class="n rsub">Months to get back to the level before each drop</div>
    <table class="rst"><thead><tr><th>Event</th><th class="r">S&amp;P</th><th class="r">Core</th></tr></thead><tbody id="c_rec"></tbody></table></div>
-  <div class="rpanel"><div class="rph">Market thermometer</div><div class="n rsub">Is the crowd calm or scared? Is the market cheap or pricey?</div>
+  <div class="rpanel" data-t="market"><div class="rph">Market thermometer</div><div class="n rsub">Is the crowd calm or scared? Is the market cheap or pricey?</div>
    <div id="m_rows"></div><div class="ctake" id="m_take"></div></div>
-  <div class="rpanel"><div class="rph">Valuation · P/E</div><div class="n rsub">Price paid for $1 of yearly profit (lower is cheaper)</div>
+  <div class="rpanel" data-t="market"><div class="rph">Valuation · P/E</div><div class="n rsub">Price paid for $1 of yearly profit (lower is cheaper)</div>
    <div class="cap"><div><div class="ck">Your core</div><div class="cv" id="v_core">–</div></div><div><div class="ck">S&amp;P 500</div><div class="cv" id="v_spx">–</div></div></div>
    <div id="v_list"></div></div>
  </div>
- <div class="legend" style="margin-left:0" id="m_note"></div>
+ <div class="legend" style="margin-left:0" id="m_note" data-t="market"></div>
 </div>
-<div class="sec" id="psec"><h3>Performance, income &amp; diversification</h3>
- <div class="rpanel"><div class="rph">Past year: your core vs the S&amp;P 500</div><div class="n rsub">If today's core weights had been held, in Canadian dollars</div>
+<div class="sec" id="psec" data-t="market returns"><h3>Performance, income &amp; diversification</h3>
+ <div class="rpanel" data-t="returns"><div class="rph">Past year: your core vs the S&amp;P 500</div><div class="n rsub">If today's core weights had been held, in Canadian dollars</div>
   <div class="cap" style="grid-template-columns:repeat(3,1fr)"><div><div class="ck">Your core</div><div class="cv" id="p_core">–</div></div><div><div class="ck">S&amp;P 500</div><div class="cv" id="p_spx">–</div></div><div><div class="ck">Difference</div><div class="cv" id="p_diff">–</div></div></div>
   <div class="legend" style="margin:8px 0 0"><i style="background:var(--tint)"></i>Your core<i style="background:var(--gold)"></i>S&amp;P 500</div>
   <div class="rchart" id="p_wrap"><svg id="p_chart" viewBox="0 0 1000 160" preserveAspectRatio="none"></svg><div id="p_lbl"></div></div></div>
- <div class="rpanel" id="bsec"><div class="rph">Report card vs benchmark</div><div class="n rsub">Since the rebuild on Sep 11, 2026 · all 20 holdings vs 75% S&amp;P 500 + 25% TSX, in Canadian dollars</div>
+ <div class="rpanel" id="bsec" data-t="returns"><div class="rph">Report card vs benchmark</div><div class="n rsub">Since the rebuild on Sep 11, 2026 · all 20 holdings vs 75% S&amp;P 500 + 25% TSX, in Canadian dollars</div>
   <div class="cap" style="grid-template-columns:repeat(3,1fr)"><div><div class="ck">Your core</div><div class="cv" id="b_core">–</div></div><div><div class="ck">Benchmark</div><div class="cv" id="b_bm">–</div></div><div><div class="ck">Difference</div><div class="cv" id="b_diff">–</div></div></div>
   <table class="rst" style="margin-top:8px"><thead><tr><th>Measure</th><th class="r">Sep 11</th><th class="r">Now</th><th class="r">Change</th></tr></thead><tbody id="b_rows"></tbody></table>
   <div class="cap" style="grid-template-columns:repeat(2,1fr);margin-top:10px"><div><div class="ck">Your dividend yield · core</div><div class="cv" id="b_y">–</div></div><div><div class="ck">S&amp;P 500 yield</div><div class="cv" id="b_ys">~1.1%</div></div></div>
   <div class="ctake" id="b_take"></div></div>
- <div class="rpanel"><div class="rph">Dividend calendar</div><div class="n rsub">Expected dividends by month, all holdings (CAD)</div><div class="dcal" id="d_cal"></div><div class="ctake" id="d_take"></div></div>
- <div class="rpanel"><div class="rph">Where each stock sits in its 52-week range</div><div class="n rsub">Left = near the 1-year low, right = near the high · ★ = on your buy list above</div><div id="h_list"></div></div>
- <div class="rpanel"><div class="rph">How your stocks move together</div><div class="n rsub">Correlation of daily returns, past year (1.0 = move together, 0 = unrelated, below 0 = opposite) · swipe sideways on a phone</div>
+ <div class="rpanel" data-t="returns"><div class="rph">Dividend calendar</div><div class="n rsub">Expected dividends by month, all holdings (CAD)</div><div class="dcal" id="d_cal"></div><div class="ctake" id="d_take"></div></div>
+ <div class="rpanel" data-t="market"><div class="rph">Where each stock sits in its 52-week range</div><div class="n rsub">Left = near the 1-year low, right = near the high · ★ = on your buy list above</div><div id="h_list"></div></div>
+ <div class="rpanel" data-t="returns"><div class="rph">How your stocks move together</div><div class="n rsub">Correlation of daily returns, past year (1.0 = move together, 0 = unrelated, below 0 = opposite) · swipe sideways on a phone</div>
   <div class="cpairs" id="hm_pairs"></div>
   <div style="overflow-x:auto"><table class="hm" id="hm"></table></div><div class="ctake" id="hm_take"></div></div>
 </div>
-<div class="sec" id="lsec"><h3>By sector vs S&amp;P 500</h3>
+<div class="sec" id="lsec" data-t="returns"><h3>By sector vs S&amp;P 500</h3>
  <div class="legend"><i style="background:var(--tint)"></i>Mine (all holdings)<i style="background:var(--gold);opacity:.75"></i>S&amp;P 500</div>
  <table><thead><tr><th>Sector</th><th class="hide-m">Holdings</th><th class="r">Mine</th><th class="r">S&amp;P</th><th class="r">Gap</th><th class="bars hide-m"></th><th class="r">P/L</th><th class="r hide-m">Yield</th></tr></thead><tbody id="srows"></tbody></table>
  <div class="notes" id="snotes"></div>
  <div class="legend" style="margin-left:0">S&amp;P 500 sector weights: ChartRow estimate for SPY, Nov 9, 2026. Sectors follow GICS (Visa is Financials, Alphabet is Communication, Amazon is Consumer Discretionary).</div>
 </div>
  </div>
- <div class="todo" id="todo"><div class="todoh">What to do first</div><div class="n" style="font-size:11.5px;margin:2px 0 10px">Picked from your numbers today, most important first</div><ol id="todo_list"></ol><div class="n" style="font-size:11px;margin-top:6px">Simple rules on your own data, not financial advice. Tax: trim inside RRSP/TFSA first where you can.</div></div>
- <details class="sheetset"><summary>Sheet link</summary>
+ <div class="todo" id="todo" data-t="home"><div class="todoh">What to do first</div><div class="n" style="font-size:11.5px;margin:2px 0 10px">Picked from your numbers today, most important first</div><ol id="todo_list"></ol><div class="n" style="font-size:11px;margin-top:6px">Simple rules on your own data, not financial advice. Tax: trim inside RRSP/TFSA first where you can.</div></div>
+ <details class="sheetset" data-t="home"><summary>Sheet link</summary>
   <b>2027 NET ASSETS (private)</b><br>Paste the Apps Script link and the secret key. The EP-SIM tab is read, and the sheet stays private.
   <input id="gsurl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" autocapitalize="off" spellcheck="false"><br>
   <input id="gskey" placeholder="Secret key" autocomplete="off" autocapitalize="off" spellcheck="false"><br><button onclick="saveScript()">Save &amp; load</button><div id="gsnote" style="margin-top:8px;font-size:14px"></div>
   <div style="margin-top:14px;opacity:.75">Old public sheet link (used only when the Apps Script link is empty):</div>
   <input id="surl" placeholder="https://docs.google.com/spreadsheets/d/..."><br><button onclick="saveUrl()">Save &amp; load</button><div id="snote" style="margin-top:8px;font-size:14px"></div></details>
 </div>
-<div class="foot">
+<div id="balwrap" data-t="bal"><iframe id="balf" title="Risk &amp; Balance" scrolling="no"></iframe></div>
+<div class="foot" data-t="home">
 Correlation and beta use the past year of daily returns (Canadian stocks in CAD, U.S. stocks in USD). Dividend yields are based on 2026 public data; GOOGL and LLY are estimates.<br>
-Correlations change over time and past data does not guarantee future results. “To target” compares all 20 holdings with the Target % column in your sheet (or the built-in Dec 1, 2026 plan if that column is empty), using a fixed $1,000,000 total: each target amount is $1,000,000 × Target %, minus what you hold now. Side holdings (WPM, AEM, TRI, FBTC, TSLA, ATRL) are capped at 3% each. Correlation, beta, risk and Canada use all 20 holdings; FBTC has weekly history only from Dec 2021. For analysis only, not investment advice.<br><span style="opacity:.7">Version 8.2.7 · Dec 2, 2026</span>
+Correlations change over time and past data does not guarantee future results. “To target” compares all 20 holdings with the Target % column in your sheet (or the built-in Dec 1, 2026 plan if that column is empty), using a fixed $1,000,000 total: each target amount is $1,000,000 × Target %, minus what you hold now. Side holdings (WPM, AEM, TRI, FBTC, TSLA, ATRL) are capped at 3% each. Correlation, beta, risk and Canada use all 20 holdings; FBTC has weekly history only from Dec 2021. For analysis only, not investment advice.<br><span style="opacity:.7">Version 8.3.0 · Dec 3, 2026</span>
 </div></div>
 <script>
 const D={"T":["NVDA","MSFT","GOOGL","AMZN","LLY","JPM","V","JNJ","COST","RY","LIN","CNQ","ENB","CNR","WPM","AEM","TRI","FBTC","TSLA","ATRL"],"Sig":[[10.83747,1.53267,2.17589,1.83889,-0.44726,0.90142,-0.13263,-0.74794,-1.02676,1.24673,0.0647,-0.3618,-0.34489,0.25905,3.39365,2.96442,-1.3437,3.59817,4.86291,2.0538],[1.53267,4.59275,0.92616,2.06828,-0.16326,0.41056,0.65582,-0.43919,-0.19808,0.39006,-0.0927,-0.63481,-0.40007,-0.39635,1.35135,1.23465,2.01072,1.81015,1.40098,0.70253],[2.17589,0.92616,4.74611,2.9202,0.33913,0.5895,0.25556,-0.06163,-0.03525,0.65113,-0.02329,-0.93309,-0.26706,0.16732,1.41707,1.2327,0.33773,1.28227,2.63978,0.77916],[1.83889,2.06828,2.9202,4.78646,0.02159,0.61027,0.61406,-0.20184,-0.06853,0.51427,-0.14509,-1.12792,-0.44489,0.07733,1.64454,1.34821,0.149,1.45852,2.25676,0.81742],[-0.44726,-0.16326,0.33913,0.02159,4.92641,0.48358,0.22061,1.45243,0.48666,0.18472,0.34065,-0.14353,0.31107,0.67053,0.72699,0.84508,0.67362,0.29598,0.25722,0.01091],[0.90142,0.41056,0.5895,0.61027,0.48358,2.10137,0.76424,0.30835,-0.03975,0.89065,0.28335,-0.42174,0.0238,0.48676,1.22403,1.12672,0.10178,0.94647,0.79246,1.21378],[-0.13263,0.65582,0.25556,0.61406,0.22061,0.76424,2.14463,0.33388,0.4683,0.28557,0.36425,-0.50793,-0.14879,0.11535,0.40873,0.1946,1.72721,0.32444,-0.00571,0.51955],[-0.74794,-0.43919,-0.06163,-0.20184,1.45243,0.30835,0.33388,1.83612,0.56563,0.06143,0.31239,-0.07865,0.31007,0.41899,0.28083,0.24192,0.41441,-0.3753,-0.5918,-0.14855],[-1.02676,-0.19808,-0.03525,-0.06853,0.48666,-0.03975,0.4683,0.56563,1.63313,-0.12405,0.32077,-0.00285,0.18038,0.25481,-0.32878,-0.25002,0.86574,-0.14338,-0.80157,-0.32864],[1.24673,0.39006,0.65113,0.51427,0.18472,0.89065,0.28557,0.06143,-0.12405,1.06505,0.10406,-0.46039,0.08369,0.37173,1.01234,0.95153,-0.17555,0.80435,1.10738,0.84612],[0.0647,-0.0927,-0.02329,-0.14509,0.34065,0.28335,0.36425,0.31239,0.32077,0.10406,1.46027,-0.06289,0.19405,0.39059,0.7645,0.77346,0.42047,0.31069,0.08255,-0.03206],[-0.3618,-0.63481,-0.93309,-1.12792,-0.14353,-0.42174,-0.50793,-0.07865,-0.00285,-0.46039,-0.06289,4.16373,0.93463,-0.10723,-1.02727,-0.97418,-0.16706,-0.36769,-0.76957,-0.39476],[-0.34489,-0.40007,-0.26706,-0.44489,0.31107,0.0238,-0.14879,0.31007,0.18038,0.08369,0.19405,0.93463,1.30221,0.3475,-0.45181,-0.44433,-0.03461,-0.35567,-0.38594,-0.21945],[0.25905,-0.39635,0.16732,0.07733,0.67053,0.48676,0.11535,0.41899,0.25481,0.37173,0.39059,-0.10723,0.3475,1.79824,0.8187,0.69018,0.08023,0.00173,0.14251,0.36326],[3.39365,1.35135,1.41707,1.64454,0.72699,1.22403,0.40873,0.28083,-0.32878,1.01234,0.7645,-1.02727,-0.45181,0.8187,10.95695,9.68957,-0.99348,3.41746,3.21602,2.58855],[2.96442,1.23465,1.2327,1.34821,0.84508,1.12672,0.1946,0.24192,-0.25002,0.95153,0.77346,-0.97418,-0.44433,0.69018,9.68957,9.93208,-1.12286,2.87199,2.59352,2.17004],[-1.3437,2.01072,0.33773,0.149,0.67362,0.10178,1.72721,0.41441,0.86574,-0.17555,0.42047,-0.16706,-0.03461,0.08023,-0.99348,-1.12286,10.90832,0.81129,-0.93095,-0.14439],[3.59817,1.81015,1.28227,1.45852,0.29598,0.94647,0.32444,-0.3753,-0.14338,0.80435,0.31069,-0.36769,-0.35567,0.00173,3.41746,2.87199,0.81129,7.83394,3.06385,1.60906],[4.86291,1.40098,2.63978,2.25676,0.25722,0.79246,-0.00571,-0.5918,-0.80157,1.10738,0.08255,-0.76957,-0.38594,0.14251,3.21602,2.59352,-0.93095,3.06385,9.08044,2.09785],[2.0538,0.70253,0.77916,0.81742,0.01091,1.21378,0.51955,-0.14855,-0.32864,0.84612,-0.03206,-0.39476,-0.21945,0.36326,2.58855,2.17004,-0.14439,1.60906,2.09785,5.21955]],"cs":[2.16952,0.84147,1.12297,1.13315,0.28151,0.66341,0.29442,-0.04535,-0.13756,0.55316,0.1402,-0.36394,-0.10687,0.26992,1.60367,1.33887,0.01453,1.32906,1.85829,0.96391],"vs":0.89474,"y":[0.02,0.7,0.3,0.0,0.55,1.83,0.67,1.98,0.58,2.5,1.24,4.0,5.5,2.6,0.54,0.64,2.4,0,0,0.09]};
@@ -637,5 +653,35 @@ window.mktTick=tick;tick();setInterval(tick,1000);})();
 /* v7.9.7: home-screen app checks for a newer version on open and reloads itself */
 (function(){var V='8.2.1';function chk(){try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=t.match(/Version (\d+\.\d+\.\d+)/);if(m&&m[1]!==V){var k='ep_rl_'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]);}}}).catch(function(){});}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});})();
+</script>
+<nav id="tabs">
+  <button class="on" data-v="home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></svg>Home</button>
+  <button data-v="bal"><svg viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.2-5.2"/><circle cx="12" cy="17" r="1.3"/><path d="M6 12.6l-1.2-.7M12 8.5V7M18 12.6l1.2-.7"/></svg>Balance</button>
+  <button data-v="risk"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M12 8.5v4.5"/><circle cx="12" cy="16.2" r=".5"/></svg>Risk</button>
+  <button data-v="market"><svg viewBox="0 0 24 24"><path d="M14 13.8V5a2 2 0 1 0-4 0v8.8a4 4 0 1 0 4 0z"/><path d="M12 9.5v6"/></svg>Market</button>
+  <button data-v="returns"><svg viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M4.5 16l5-5 3.5 3 6.5-7.5"/><path d="M15 6.5h4.5V11"/></svg>Returns</button>
+</nav>
+<script>
+/* v8.3 tabs */
+(function(){
+ const TABS=["home","bal","risk","market","returns"],HEAD={home:"My holdings",risk:"Risk",market:"Market",returns:"Returns"};
+ let cur="home",balInit=false;
+ const f=()=>document.getElementById("balf");
+ function fit(){const fr=f();try{const d=fr.contentDocument;if(!d||!d.body)return;let h=d.body.offsetHeight;const su=d.getElementById("setup");if(su&&su.classList.contains("on")&&su.firstElementChild)h=Math.max(h,su.firstElementChild.offsetHeight+24);fr.style.height=Math.max(200,h)+"px"}catch(e){}}
+ function initBal(){if(balInit)return;balInit=true;const fr=f();
+  fr.onload=()=>{fit();try{const w=fr.contentWindow,d=fr.contentDocument,ro=new w.ResizeObserver(fit);ro.observe(d.body);const sh=d.querySelector("#setup .sheet");if(sh)ro.observe(sh);new w.MutationObserver(fit).observe(d.getElementById("setup")||d.body,{attributes:true})}catch(e){setInterval(fit,1000)}};
+  fr.src="/risk/?embed=1";}
+ function syncHide(){try{const v=localStorage.getItem("ep_hide")==="1";if(typeof HIDE!=="undefined"&&v!==HIDE){HIDE=v;applyHide();}}catch(e){}}
+ window.showTab=function(v){if(!TABS.includes(v))v="home";if(cur==="bal"&&v!=="bal")syncHide();cur=v;document.body.dataset.tab=v;
+  document.querySelectorAll("nav#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  const h=document.getElementById("tabh");if(h&&HEAD[v])h.textContent=HEAD[v];
+  if(v==="bal"){initBal();const w=f().contentWindow;try{if(w&&w.__rbSync)w.__rbSync()}catch(e){}setTimeout(fit,50)}
+  window.scrollTo(0,0)};
+ document.querySelectorAll("nav#tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.v));
+ let sx=0,sy=0,ok=false;
+ addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=!(e.target.closest&&e.target.closest(".hsc,table,.hm,[style*='overflow-x'],input,details"))},{passive:true});
+ addEventListener("touchend",e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const i=TABS.indexOf(cur)+(dx<0?1:-1);if(i>=0&&i<TABS.length)showTab(TABS[i])}},{passive:true});
+ showTab("home");
+})();
 </script>
 </body></html>
