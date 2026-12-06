@@ -211,6 +211,7 @@ body[data-tab="market"] .sec>h3{display:none}
 html,body{overflow-x:hidden;overscroll-behavior-x:none}
 body[data-tab="bal"] #balf{touch-action:pan-y}#balf{display:block;width:100%;height:640px;border:0;background:transparent}
 body[data-tab="bal"] .wrap{padding-top:env(safe-area-inset-top)}
+body:not([data-tab="home"]) #tabh{display:none}body:not([data-tab="home"]) .lhead{justify-content:flex-end}
 nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(249,249,249,.94);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid rgba(60,60,67,.29);display:flex;padding:7px 0 calc(2px + env(safe-area-inset-bottom))}
 nav#tabs button{flex:1;background:none;border:none;color:#999;font-family:inherit;font-size:10px;font-weight:500;letter-spacing:.1px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 0 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 nav#tabs button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
