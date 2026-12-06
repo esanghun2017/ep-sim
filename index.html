@@ -211,7 +211,6 @@ body[data-tab="market"] .sec>h3{display:none}
 html,body{overflow-x:hidden;overscroll-behavior-x:none}
 body[data-tab="bal"] #balf{touch-action:pan-y}#balf{display:block;width:100%;height:640px;border:0;background:transparent}
 body[data-tab="bal"] .wrap{padding-top:env(safe-area-inset-top)}
-body[data-tab="bal"] .mkt.top{margin:12px 0 0}
 nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(249,249,249,.94);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid rgba(60,60,67,.29);display:flex;padding:7px 0 calc(2px + env(safe-area-inset-bottom))}
 nav#tabs button{flex:1;background:none;border:none;color:#999;font-family:inherit;font-size:10px;font-weight:500;letter-spacing:.1px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 0 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 nav#tabs button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -266,7 +265,7 @@ html,body,*{touch-action:pan-x pan-y}
 </style>
 <script>["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});document.addEventListener("touchmove",function(ev){if(ev.touches&&ev.touches.length>1)ev.preventDefault();},{passive:false});</script></head><body><div id="ptr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg></div><div class="wrap">
 <div class="topbar" data-t="home risk market returns"><button class="icb" id="hidebtn" aria-label="Hide amounts" onclick="toggleHide()"><svg id="eyeic" viewBox="0 0 24 24"></svg></button><button class="icb" id="gearbtn" aria-label="Settings" onclick="openSheetSet()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
-<div id="mkt" class="mkt top" data-t="home bal risk market returns"></div>
+<div id="mkt" class="mkt top" data-t="home risk market returns"></div>
 <div class="titlebar" data-t="home risk market returns"><h1 id="tabt">Enhanced Portfolio</h1></div>
 <div class="sub" data-t="home">Holdings load from your Google Sheet each time the app opens · Based on daily returns, Nov 2025 – Nov 6, 2026</div>
 <div class="rule" data-t="home risk market returns"></div>
