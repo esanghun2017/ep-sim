@@ -268,6 +268,9 @@ html,body,*{touch-action:pan-x pan-y}
 <div id="mkt" class="mkt top" data-t="home risk market returns"></div>
 <div class="titlebar" data-t="home risk market returns"><h1 id="tabt">Enhanced Portfolio</h1></div>
 <div class="sub" data-t="home">Holdings load from your Google Sheet each time the app opens · Based on daily returns, Nov 2025 – Nov 6, 2026</div>
+<div class="sub" data-t="risk">How big your swings are and how your holdings did in past drops · All 20 holdings, in Canadian dollars</div>
+<div class="sub" data-t="market">Market mood, prices vs profits, and where each stock sits in its 1-year range · Updates from your Google Sheet</div>
+<div class="sub" data-t="returns">Your returns, dividends and diversification vs the S&amp;P 500 · In Canadian dollars</div>
 <div class="rule" data-t="home risk market returns"></div>
 <div class="live" id="live" data-t="home risk market returns">
  <div class="lhead"><h2 id="tabh">My holdings</h2><span id="lstat">Not loaded</span></div>
@@ -728,7 +731,7 @@ chk();document.addEventListener('visibilitychange',function(){if(document.visibi
  function fit(){const fr=f();try{const d=fr.contentDocument;if(!d||!d.body)return;let h=d.body.offsetHeight;const su=d.getElementById("setup");if(su&&su.classList.contains("on")&&su.firstElementChild)h=Math.max(h,su.firstElementChild.offsetHeight+24);fr.style.height=Math.max(200,h)+"px"}catch(e){}}
  function initBal(){if(balInit)return;balInit=true;const fr=f();
   fr.onload=()=>{fit();try{const w=fr.contentWindow,d=fr.contentDocument,ro=new w.ResizeObserver(fit);ro.observe(d.body);const sh=d.querySelector("#setup .sheet");if(sh)ro.observe(sh);new w.MutationObserver(fit).observe(d.getElementById("setup")||d.body,{attributes:true})}catch(e){setInterval(fit,1000)}};
-  fr.src="/risk/?embed=1";}
+  fr.src="/risk/?embed=1&v="+Date.now();}
  function syncHide(){try{const v=localStorage.getItem("ep_hide")==="1";if(typeof HIDE!=="undefined"&&v!==HIDE){HIDE=v;applyHide();}}catch(e){}}
  window.showTab=function(v){if(!TABS.includes(v))v="home";if(cur==="bal"&&v!=="bal")syncHide();cur=v;document.body.dataset.tab=v;
   document.querySelectorAll("nav#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
