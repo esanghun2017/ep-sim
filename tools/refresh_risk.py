@@ -8,7 +8,7 @@ m = re.search(r'const RISK=(\{.*?\});\n', s, re.S)
 T = json.loads(m.group(1))['T']
 if len(sys.argv) > 1: T = sys.argv[1].split(',')   # optional new ticker list
 CA = {'CNQ','CNR','ENB','RY','WPM','AEM','TRI','ATRL'}
-Y = {t: ('FBTC.TO' if t == 'FBTC' else t + '.TO' if t in CA else t) for t in T}
+Y = {t: (t + '.TO' if t in CA else t) for t in T}
 px = yf.download(list(Y.values()) + ['^GSPC', 'CAD=X'], period='6y', auto_adjust=True, progress=False)['Close']
 px = px[px['^GSPC'].notna()].ffill()
 fx = px['CAD=X']
